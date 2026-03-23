@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>OpéMath — Master Order of Operations</title>
+  <meta name="description" content="Interactive bilingual mini-games to learn order of operations for kids age 10+. Master PEMDAS/BODMAS through engaging, research-based activities." />
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#6C5CE7" />
+  <meta name="background-color" content="#6C5CE7" />
+  
+  <!-- iOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OpéMath" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%236C5CE7' width='180' height='180' rx='36'/%3E%3Ctext x='90' y='125' font-size='80' text-anchor='middle'%3E🎯%3C/text%3E%3C/svg%3E" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- BACKGROUND ANIMATION -->
+  <div class="bg-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="floating-shape shape-4"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🧮</span>
+        <span id="app-title" class="logo-text">OpéMath</span>
+      </div>
+      <div class="header-center">
+        <div class="level-badge" id="level-badge">
+          <span class="level-icon">🏆</span>
+          <span id="level-text">Level 1</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="offline-indicator" class="offline-indicator hidden" title="You're offline">
+          <span>📡</span>
+          <span class="offline-text">Offline</span>
+        </div>
+        <div class="progress-ring" id="progress-ring">
+          <svg viewBox="0 0 36 36">
+            <path class="progress-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="progress-ring-fill" id="progress-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          </svg>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+        <div class="stars-bar">
+          <span id="stars-count">0</span><span class="star-icon">⭐</span>
+          <span id="stars-label"> / 18</span>
+        </div>
+        <button id="lang-toggle" class="lang-btn" aria-label="Switch language">🇫🇷 FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PWA Install Banner (iOS) -->
+  <div id="install-banner" class="install-banner hidden">
+    <div class="install-content">
+      <span class="install-icon">📲</span>
+      <div class="install-text">
+        <strong id="install-title">Install OpéMath</strong>
+        <span id="install-hint">Tap <span class="share-icon">⎋</span> then "Add to Home Screen"</span>
+      </div>
+      <button id="install-close" class="install-close" aria-label="Close">×</button>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENT BANNER -->
+  <div id="achievement-banner" class="achievement-banner hidden">
+    <span class="achievement-icon">🎉</span>
+    <span id="achievement-text">Achievement Unlocked!</span>
+  </div>
+
+  <!-- GAME MAP -->
+  <main id="game-map" class="game-map">
+    <div class="map-intro">
+      <div class="intro-badge">🎯 Interactive Learning Path</div>
+      <h1 id="map-title">Master Order of Operations!</h1>
+      <p id="map-subtitle">18 research-based mini-games to become a math champion</p>
+      <div class="learning-path">
+        <div class="path-node active" data-stage="1">
+          <span class="node-icon">🌱</span>
+          <span class="node-label" id="stage-1-label">Discover</span>
+        </div>
+        <div class="path-line" id="line-1"></div>
+        <div class="path-node" data-stage="2">
+          <span class="node-icon">🎯</span>
+          <span class="node-label" id="stage-2-label">Practice</span>
+        </div>
+        <div class="path-line" id="line-2"></div>
+        <div class="path-node" data-stage="3">
+          <span class="node-icon">⚡</span>
+          <span class="node-label" id="stage-3-label">Master</span>
+        </div>
+        <div class="path-line" id="line-3"></div>
+        <div class="path-node" data-stage="4">
+          <span class="node-icon">🏆</span>
+          <span class="node-label" id="stage-4-label">Expert</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="stage-section" data-stage="1">
+      <h3 class="stage-title" id="stage-title-1">🌱 Stage 1: Discover</h3>
+      <p class="stage-desc" id="stage-desc-1">Learn the fundamentals through interactive exploration</p>
+      <div class="games-grid" id="games-grid-1"></div>
+    </div>
+    
+    <div class="stage-section" data-stage="2">
+      <h3 class="stage-title" id="stage-title-2">🎯 Stage 2: Practice</h3>
+      <p class="stage-desc" id="stage-desc-2">Build fluency with guided practice activities</p>
+      <div class="games-grid" id="games-grid-2"></div>
+    </div>
+    
+    <div class="stage-section" data-stage="3">
+      <h3 class="stage-title" id="stage-title-3">⚡ Stage 3: Master</h3>
+      <p class="stage-desc" id="stage-desc-3">Apply your skills to complex challenges</p>
+      <div class="games-grid" id="games-grid-3"></div>
+    </div>
+    
+    <div class="stage-section" data-stage="4">
+      <h3 class="stage-title" id="stage-title-4">🏆 Stage 4: Expert</h3>
+      <p class="stage-desc" id="stage-desc-4">Prove your mastery with advanced problems</p>
+      <div class="games-grid" id="games-grid-4"></div>
+    </div>
+  </main>
+
+  <!-- GAME PANEL -->
+  <section id="game-panel" class="game-panel hidden">
+    <div class="panel-header">
+      <button id="back-btn" class="back-btn">← <span id="back-label">Map</span></button>
+      <div class="panel-center">
+        <div class="panel-game-tag" id="panel-game-tag"></div>
+        <div class="game-progress-bar">
+          <div class="progress-fill-bar" id="game-progress-fill"></div>
+        </div>
+      </div>
+      <button id="hint-btn" class="hint-btn" title="Get a hint">💡 <span id="hint-label">Hint</span></button>
+    </div>
+    <div id="game-content" class="game-content">
+      <!-- Dynamic content loaded here -->
+    </div>
+  </section>
+
+  <!-- HINT MODAL -->
+  <div id="hint-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="hint-close">×</button>
+      <div class="modal-icon">💡</div>
+      <h3 id="hint-title">Need a Hint?</h3>
+      <p id="hint-text">Hint content goes here...</p>
+      <div class="hint-priority" id="hint-priority">
+        <div class="priority-item">
+          <span class="priority-num">1</span>
+          <span>Parentheses ( )</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-num">2</span>
+          <span>Exponents x²</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-num">3</span>
+          <span>× and ÷ (left to right)</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-num">4</span>
+          <span>+ and − (left to right)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION MODAL -->
+  <div id="celebration-modal" class="modal hidden">
+    <div class="modal-content celebration">
+      <div class="celebration-stars">⭐⭐⭐</div>
+      <h2 id="celebration-title">Amazing!</h2>
+      <p id="celebration-msg">You've mastered this challenge!</p>
+      <div class="celebration-stats" id="celebration-stats"></div>
+      <div class="celebration-buttons">
+        <button class="btn btn-secondary" id="celebration-map">← Back to Map</button>
+        <button class="btn btn-primary" id="celebration-next">Next Challenge →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="lang.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then((registration) => {
+            console.log('[PWA] Service Worker registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.log('[PWA] Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
